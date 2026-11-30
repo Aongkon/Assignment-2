@@ -1,0 +1,51 @@
+body {
+  background: #f4f7f9;
+}
+
+.app-navbar {
+  background: #14363f;
+}
+
+.app-navbar .navbar-brand {
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.drink-card {
+  height: 100%;
+  border: 1px solid #dde5ea;
+  border-radius: 10px;
+}
+
+.drink-card .card-title {
+  color: #14363f;
+}
+
+.drink-card .badge-category {
+  background: #e3f1f4;
+  color: #14363f;
+  font-weight: 500;
+}
+
+.group-card {
+  top: 1rem;
+  border: 1px solid #dde5ea;
+  border-radius: 10px;
+}
+
+.group-list {
+  padding-left: 1.25rem;
+  margin-bottom: 0;
+}
+
+.group-list li {
+  padding: 4px 0;
+}
+
+.modal-body dt {
+  color: #14363f;
+}
+
+.modal-body dd {
+  margin-bottom: 0.6rem;
+}
