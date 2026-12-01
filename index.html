@@ -23,12 +23,12 @@
       <div class="col-md-8 col-lg-6">
         <div class="input-group">
           <input
-            id="search-input"
+            id="search_input"
             type="text"
             class="form-control"
             placeholder="Search drinks"
           />
-          <button id="search-btn" class="btn btn-primary">Search</button>
+          <button id="search_btn" class="btn btn-primary">Search</button>
         </div>
       </div>
     </div>
@@ -49,17 +49,26 @@
       <!-- Column 2: group card -->
       <div class="col-lg-4">
         <div class="card group-card sticky-lg-top">
+
           <div class="card-body">
             <h5 class="card-title">
-              Group
-              <span id="drink-count" class="badge text-bg-primary">0</span>
+              Total Cart:
+              <span id="drink_count" class="badge ml-1 bg-secondary text-white">0</span>
             </h5>
             <p class="small text-muted mb-2">Up to 7 drinks</p>
-            <ol id="group-list" class="group-list"></ol>
-            <p id="group-empty" class="text-muted mb-0">
-              No drinks added yet.
-            </p>
           </div>
+          
+          <div class="right_side_head">
+              <div><p style="padding-left: 20px;">SL</p></div>
+              <div><p style="padding-left: 30px;">Img</p></div>
+              <div><p style="padding-left: 40px;">Name</p></div>
+          </div>
+
+          <hr>
+           <div id="cart_container">
+
+          </div>
+
         </div>
       </div>
     </div>
