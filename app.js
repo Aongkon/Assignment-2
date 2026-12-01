@@ -59,7 +59,7 @@ const handleAddToCart = (name, img) => {
 
         const cartContainer = document.getElementById("cart_container");
         const div = document.createElement("div");
-        div.classList.add("cart-info")
+        div.classList.add("cart-info");
         div.innerHTML = `
         <p style="padding-left: 10px;">${convertCount}.</p>
         <img class="circle_img" src="${img}" alt="${name}">
