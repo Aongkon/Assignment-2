@@ -10,13 +10,8 @@ async function fetchDrinks() {
             `https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=${i}` // eta amr api link jekhane ekta drink ache, er beshi nai jar jonno loop e protibar i er man barbe oi drinks er id er man barar jonno, but at last api ekta korey ashtase and id change hocche just index 0 ee roie jacche
         );
         const drinks = await drinkRes.json();
-
-        // if(drinks.drinks){
-        //     allDrinks.push(drinks.drinks[0]);
-        // }
         console.log(drinks);
         displayDrinks(drinks);
-        // returnValue = drinks;
     }
     // console.log(allDrinks);
     // const drinksWithDetails = limitDrinks.forEach(drink => ({
@@ -29,35 +24,24 @@ fetchDrinks();
 function displayDrinks(drinks) {
     drinks.drinks.forEach((drink) => {
         const div = document.createElement("div");
-        div.className = "col-md-6 col-lg-4";
+        div.className = "col-md-6 col-lg-4 mb-4";
         div.innerHTML = `
     <div class="card shadow-sm h-100">
-
         <img src="${drink.strDrinkThumb}"
              class="card-img-top"
              alt="${drink.strDrink}">
-
         <div class="card-body">
-
             <h4>${drink.strDrink}</h4>
-
             <p>${drink.strCategory}</p>
-
-            <p>
-                ${drink.strInstructions.slice(0, 15)}...
-            </p>
-
+            <p>${drink.strInstructions.slice(0, 15)}...</p>
         <div class="add_details">
-
             <button class="btn btn-primary" onClick = "handleAddToCart('${drink.strDrink}', '${drink.strDrinkThumb}')">
                 Add to Group
             </button>
-
-            <button class="btn btn-info">
+            <button class="btn btn-info" onclick="handleDetails('${drink.idDrink}')">
                 Details
             </button>
         </div>
-
         </div>
     </div>
 `;
@@ -86,10 +70,37 @@ const handleAddToCart = (name, img) => {
     }
     else {
         // it not possible
+        alert("Maximum 7 drinks allowed!");
     }
 
 }
 
+const handleDetails = async (id) => {
+    const res = await fetch(
+        `https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=${id}`
+    );
+    const data = await res.json();
+    const drink = data.drinks[0];
+
+    const modalBody = document.getElementById("modal_body");
+    const modalTitle = document.getElementById("modal_title");
+
+    modalTitle.innerText = drink.strDrink;
+
+    modalBody.innerHTML = `
+        <img src="${drink.strDrinkThumb}" 
+             class="img-fluid mb-3" style="border-radius: 12px;" 
+             alt="${drink.strDrink}">
+        <p><strong>Drink Name:</strong> ${drink.strDrink}</p>
+        <p><strong>Category:</strong> ${drink.strCategory}</p>
+        <p><strong>Alcoholic:</strong> ${drink.strAlcoholic}</p>
+        <p><strong>Glass:</strong> ${drink.strGlass}</p>
+        <p><strong>Drink ID:</strong> ${id}</p>
+        <p><strong>Instructions:</strong> ${drink.strInstructions}</p>
+    `;
+
+    $("#detailsModal").modal("show");
+};
 
 const searchDrink = async (inputText) => {
     drinksContainer.innerHTML = " ";

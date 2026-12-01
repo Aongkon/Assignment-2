@@ -6,9 +6,18 @@ body {
   background: #14363f;
 }
 
+
 .app-navbar .navbar-brand {
   color: #fff;
   letter-spacing: 0.3px;
+}
+
+.card{
+  margin-bottom: 10px;
+}
+
+.modal_body{
+  padding: 20px;
 }
 
 
